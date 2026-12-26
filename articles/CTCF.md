@@ -73,8 +73,8 @@ Bioconductor, then install the required packages:
 `#>   AH104765 | mm9.SwissRegulon_human_and_mouse.RData                `\
 `#>   AH104766 | mm8.CTCFBSDB.CTCF_predicted_mouse.RData`\
 `# Get the list of data providers`\
-`query_data``$``dataprovider`` ``%>%`` `[`table`](https://rdrr.io/pkg/BiocGenerics/man/table.html)`(``)`\
-`#> .`\
+[`table`](https://rdrr.io/pkg/BiocGenerics/man/table.html)`(``query_data``$``dataprovider``)`\
+`#> `\
 `#>           CIS-BP     CTCFBSDB 2.0 ENCODE SCREEN v3     HOCOMOCO v11 `\
 `#>                6               12                2                6 `\
 `#>      JASPAR 2022       Jolma 2013     SwissRegulon `\
@@ -188,8 +188,8 @@ chromosomes:
 
 \
 [`suppressMessages`](https://rdrr.io/r/base/message.html)`(`[`library`](https://rdrr.io/r/base/library.html)`(`[`GenomeInfoDb`](https://bioconductor.org/packages/GenomeInfoDb)`)``)``  ``# for keepStandardChromosomes()`\
-`CTCF_hg38_all`` ``<-`` ``CTCF_hg38_all`` ``%>%`` `[`keepStandardChromosomes`](https://rdrr.io/pkg/GenomeInfoDb/man/seqlevels-wrappers.html)`(``)`` ``%>%`` `[`sort`](https://rdrr.io/pkg/BiocGenerics/man/sort.html)`(``)`\
-`CTCF_hg38`` ``<-`` ``CTCF_hg38`` ``%>%`` `[`keepStandardChromosomes`](https://rdrr.io/pkg/GenomeInfoDb/man/seqlevels-wrappers.html)`(``)`` ``%>%`` `[`sort`](https://rdrr.io/pkg/BiocGenerics/man/sort.html)`(``)`
+`CTCF_hg38_all`` ``<-`` `[`sort`](https://rdrr.io/pkg/BiocGenerics/man/sort.html)`(`[`keepStandardChromosomes`](https://rdrr.io/pkg/GenomeInfoDb/man/seqlevels-wrappers.html)`(``CTCF_hg38_all``)``)`\
+`CTCF_hg38`` ``<-`` `[`sort`](https://rdrr.io/pkg/BiocGenerics/man/sort.html)`(`[`keepStandardChromosomes`](https://rdrr.io/pkg/GenomeInfoDb/man/seqlevels-wrappers.html)`(``CTCF_hg38``)``)`
 
 Save the data in a BED file, if needed. `rtracklayer::export()` converts
 1-based GRanges coordinates to the 0-based starts required by the BED
@@ -272,9 +272,9 @@ cutoff filtering, yields the number of CTCF sites comparable to
 previously reported.
 
 \
-[`print`](https://rdrr.io/r/base/print.html)`(`[`paste`](https://rdrr.io/pkg/BiocGenerics/man/paste.html)`(``"Number of CTCF_hg38 motifs at the 1e-6 threshold AND reduced:"``, `[`length`](https://rdrr.io/r/base/length.html)`(``CTCF_hg38_filtered`` ``%>%`` `[`reduce`](https://rdrr.io/pkg/IRanges/man/inter-range-methods.html)`(``)``)``)``)`\
+[`print`](https://rdrr.io/r/base/print.html)`(`[`paste`](https://rdrr.io/pkg/BiocGenerics/man/paste.html)`(``"Number of CTCF_hg38 motifs at the 1e-6 threshold AND reduced:"``, `[`length`](https://rdrr.io/r/base/length.html)`(`[`reduce`](https://rdrr.io/pkg/IRanges/man/inter-range-methods.html)`(``CTCF_hg38_filtered``)``)``)``)`\
 `#> [1] "Number of CTCF_hg38 motifs at the 1e-6 threshold AND reduced: 21652"`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`paste`](https://rdrr.io/pkg/BiocGenerics/man/paste.html)`(``"Number of CTCF_hg38_all motifs at the 1e-6 threshold AND reduced:"``, `[`length`](https://rdrr.io/r/base/length.html)`(``CTCF_hg38_all_filtered`` ``%>%`` `[`reduce`](https://rdrr.io/pkg/IRanges/man/inter-range-methods.html)`(``)``)``)``)`\
+[`print`](https://rdrr.io/r/base/print.html)`(`[`paste`](https://rdrr.io/pkg/BiocGenerics/man/paste.html)`(``"Number of CTCF_hg38_all motifs at the 1e-6 threshold AND reduced:"``, `[`length`](https://rdrr.io/r/base/length.html)`(`[`reduce`](https://rdrr.io/pkg/IRanges/man/inter-range-methods.html)`(``CTCF_hg38_all_filtered``)``)``)``)`\
 `#> [1] "Number of CTCF_hg38_all motifs at the 1e-6 threshold AND reduced: 63572"`
 
 However, regulatory elements with CTCF proteins co-occupying
@@ -519,7 +519,7 @@ contributing to this project, you agree to abide by its terms.
 `#> [22] cli_3.6.6            crayon_1.5.3         rlang_1.3.0         `\
 `#> [25] XVector_0.52.0       Biobase_2.72.0       bit64_4.8.6         `\
 `#> [28] withr_3.0.3          cachem_1.1.0         yaml_2.3.12         `\
-`#> [31] otel_0.3.0           tools_4.6.0          CTCF_0.99.15        `\
+`#> [31] otel_0.3.0           tools_4.6.0          CTCF_0.99.16        `\
 `#> [34] memoise_2.0.1        dplyr_1.2.1          filelock_1.0.3      `\
 `#> [37] curl_8.2.0           png_0.1-9            vctrs_0.7.3         `\
 `#> [40] R6_2.6.1             lifecycle_1.0.5      KEGGREST_1.52.0     `\

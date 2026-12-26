@@ -1,5 +1,10 @@
 # Changelog
 
+## CTCF 0.99.16 (2026-12-25)
+
+- Fix vignette build in Bioconductor 3.24 and later, remove the `%>%`
+  pipe
+
 ## CTCF 0.99.15 (2026-12-25)
 
 - Data issues documented in the README, section “Caveats”: circular
