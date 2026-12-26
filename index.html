@@ -22,7 +22,7 @@
 
     <a class="navbar-brand me-2" href="index.html">CTCF</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.17</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,7 @@
 <div class="page-header"><h1 id="ctcf">CTCF<a class="anchor" aria-label="anchor" href="#ctcf"></a>
 </h1></div>
 <p><a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a> <a href="https://github.com/mdozmorov/CTCF/actions/workflows/check-bioc.yml" class="external-link"><img src="https://github.com/mdozmorov/CTCF/actions/workflows/check-bioc.yml/badge.svg" alt="R-CMD-check-bioc"></a> <a href="https://doi.org/10.1093/bioadv/vbac097" class="external-link"><img src="https://img.shields.io/badge/DOI-10.1093%2Fbioadv%2Fvbac097-blue.svg" alt="DOI"></a></p>
-<p><a href="https://bioconductor.org/packages/CTCF" class="external-link">CTCF</a> is a Bioconductor data package with genomic coordinates of CTCF binding sites in human (hg18, hg19, hg38, <a href="https://github.com/marbl/CHM13" class="external-link">T2T</a>) and mouse (mm8, mm9, mm10, <a href="https://genomeref.blogspot.com/2020/07/grcm39-new-mouse-reference-genome.html" class="external-link">mm39</a>) genome assemblies. The 51 GRanges objects are available via AnnotationHub and include:</p>
+<p><a href="https://bioconductor.org/packages/CTCF" class="external-link">CTCF</a> is a Bioconductor data package with genomic coordinates of CTCF binding sites in human (hg18, hg19, hg38, <a href="https://github.com/marbl/CHM13" class="external-link">T2T</a>) and mouse (mm8, mm9, mm10, <a href="https://genomeref.blogspot.com/2020/07/grcm39-new-mouse-reference-genome.html" class="external-link">mm39</a>) genome assemblies. The 51 GRanges objects are available via AnnotationHub and <a href="https://doi.org/10.5281/zenodo.25668647" class="external-link">Zenodo</a>, and include:</p>
 <ul>
 <li>
 <strong>Predicted CTCF sites with strand orientation</strong>, detected by <a href="https://meme-suite.org/meme/doc/fimo.html" class="external-link">FIMO</a> using position weight matrices (PWMs) from six databases. Include motif name, score, p-value, q-value, and the motif sequence.</li>
@@ -115,10 +115,23 @@
 </table>
 </div>
 <div class="section level2">
+<h2 id="download-from-zenodo">Download from Zenodo<a class="anchor" aria-label="anchor" href="#download-from-zenodo"></a>
+</h2>
+<p>All objects can also be downloaded from Zenodo, <a href="https://doi.org/10.5281/zenodo.25668647" class="external-link">doi:10.5281/zenodo.25668647</a>, without AnnotationHub. Direct links are in the <a href="#all-granges-objects-included-in-the-package">table of all objects</a> and in the <code>Zenodo_URL</code> column of <a href="https://github.com/mdozmorov/CTCF/blob/master/inst/extdata/metadata.csv" class="external-link">metadata.csv</a>.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bioconductor.org/packages/GenomicRanges" class="external-link">GenomicRanges</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>timeout <span class="op">=</span> <span class="fl">3600</span><span class="op">)</span> <span class="co"># Large files may take longer than the default 60 seconds</span></span>
+<span><span class="va">url</span> <span class="op">&lt;-</span> <span class="st">"https://zenodo.org/records/25668647/files/hg38.MA0139.1.RData"</span></span>
+<span><span class="va">rdata_file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/path.html" class="external-link">basename</a></span><span class="op">(</span><span class="va">url</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span><span class="va">url</span>, <span class="va">rdata_file</span>, mode <span class="op">=</span> <span class="st">"wb"</span><span class="op">)</span></span>
+<span><span class="va">CTCF_hg38</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/get.html" class="external-link">get</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/load.html" class="external-link">load</a></span><span class="op">(</span><span class="va">rdata_file</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>For the T2T and SCREEN data, download the corrected objects, <code>*.corrected.RData</code>, see <a href="#caveats">Caveats</a>.</p>
+</div>
+<div class="section level2">
 <h2 id="installation-instructions">Installation instructions<a class="anchor" aria-label="anchor" href="#installation-instructions"></a>
 </h2>
 <p><a href="https://bioconductor.org/install/" class="external-link">Install</a> the latest release of R and Bioconductor, then install the required packages:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://bioconductor.github.io/BiocManager/" class="external-link">"BiocManager"</a></span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"BiocManager"</span><span class="op">)</span></span>
 <span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu"><a href="https://bioconductor.github.io/BiocManager/reference/install.html" class="external-link">install</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AnnotationHub"</span>, <span class="st">"GenomicRanges"</span>, <span class="st">"GenomeInfoDb"</span>, <span class="st">"rtracklayer"</span><span class="op">)</span><span class="op">)</span></span>
@@ -128,7 +141,7 @@
 <div class="section level2">
 <h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages</a></span><span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">AnnotationHub</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">ah</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/AnnotationHub/man/AnnotationHub-class.html" class="external-link">AnnotationHub</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">query_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">ah</span>, <span class="va">preparerclass</span> <span class="op">==</span> <span class="st">"CTCF"</span><span class="op">)</span></span>
@@ -164,7 +177,7 @@
 <span><span class="co">#&gt;      JASPAR 2022       Jolma 2013     SwissRegulon </span></span>
 <span><span class="co">#&gt;               13                6                6</span></span></code></pre></div>
 <p>We can find CTCF sites identified using JASPAR 2022 database in hg38 human genome</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">query_data</span>, <span class="va">species</span> <span class="op">==</span> <span class="st">"Homo sapiens"</span> <span class="op">&amp;</span> </span>
 <span>                   <span class="va">genome</span> <span class="op">==</span> <span class="st">"hg38"</span> <span class="op">&amp;</span> </span>
 <span>                   <span class="va">dataprovider</span> <span class="op">==</span> <span class="st">"JASPAR 2022"</span><span class="op">)</span></span>
@@ -184,7 +197,7 @@
 <span><span class="co"># Same for mm10 mouse genome</span></span>
 <span><span class="co"># subset(query_data, species == "Mus musculus" &amp; genome == "mm10" &amp; dataprovider == "JASPAR 2022")</span></span></code></pre></div>
 <p>The <code>hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2</code> object contains CTCF sites detected using <a href="https://jaspar.elixir.no/search?q=CTCF&amp;collection=all&amp;tax_group=all&amp;tax_id=9606&amp;type=all&amp;class=all&amp;family=all&amp;version=all" class="external-link">all three CTCF PWMs</a>. To retrieve, we’ll use:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2</span></span>
 <span><span class="va">CTCF_hg38_all</span> <span class="op">&lt;-</span> <span class="va">query_data</span><span class="op">[[</span><span class="st">"AH104727"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="co">#&gt; loading from cache</span></span>
@@ -221,7 +234,7 @@
 <span><span class="co">#&gt;   -------</span></span>
 <span><span class="co">#&gt;   seqinfo: 24 sequences from hg38 genome</span></span></code></pre></div>
 <p>The <code>hg38.MA0139.1</code> object contains CTCF sites detected using the most popular <a href="https://jaspar.elixir.no/matrix/MA0139.1/" class="external-link">MA0139.1</a> CTCF PWM. To retrieve:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># hg38.MA0139.1</span></span>
 <span><span class="va">CTCF_hg38</span> <span class="op">&lt;-</span> <span class="va">query_data</span><span class="op">[[</span><span class="st">"AH104729"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="co">#&gt; loading from cache</span></span>
@@ -256,16 +269,16 @@
 <span><span class="co">#&gt;   -------</span></span>
 <span><span class="co">#&gt;   seqinfo: 24 sequences from hg38 genome</span></span></code></pre></div>
 <p>It is always advisable to sort GRanges objects and keep standard chromosomes:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages</a></span><span class="op">(</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bioconductor.org/packages/GenomeInfoDb" class="external-link">GenomeInfoDb</a></span><span class="op">)</span><span class="op">)</span> <span class="co"># for keepStandardChromosomes()</span></span>
 <span><span class="va">CTCF_hg38_all</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/GenomeInfoDb/man/seqlevels-wrappers.html" class="external-link">keepStandardChromosomes</a></span><span class="op">(</span><span class="va">CTCF_hg38_all</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">CTCF_hg38</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/sort.html" class="external-link">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/GenomeInfoDb/man/seqlevels-wrappers.html" class="external-link">keepStandardChromosomes</a></span><span class="op">(</span><span class="va">CTCF_hg38</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>Save the data in a BED file, if needed. <code>rtracklayer::export()</code> converts 1-based GRanges coordinates to the 0-based starts required by the BED format.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">rtracklayer</span><span class="fu">::</span><span class="fu">export</span><span class="op">(</span><span class="va">CTCF_hg38_all</span>, <span class="st">"CTCF_hg38_all.bed"</span><span class="op">)</span></span>
 <span><span class="fu">rtracklayer</span><span class="fu">::</span><span class="fu">export</span><span class="op">(</span><span class="va">CTCF_hg38</span>, <span class="st">"CTCF_hg38.bed"</span><span class="op">)</span></span></code></pre></div>
 <p>Create an <a href="https://igv.org/doc/desktop/" class="external-link">IGV</a> XML session file out of the saved BED files using the <em><a href="https://bioconductor.org/packages/3.23/tracktables" class="external-link">tracktables</a></em> package. See <code><a href="https://bioconductor.org/packages/release/bioc/vignettes/tracktables/inst/doc/tracktables.pdf" class="external-link">vignette("tracktables", package = "tracktables")</a></code> for more details.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">tracktables</span><span class="op">)</span> <span class="co"># BiocManager::install("tracktables")</span></span>
 <span><span class="co"># Sample sheet metadata</span></span>
 <span><span class="va">SampleSheet</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>SampleName <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"CTCF all"</span>, <span class="st">"CTCF MA0139.1"</span><span class="op">)</span>,</span>
@@ -282,7 +295,7 @@
 <p>Note that the <a href="https://meme-suite.org/meme/doc/fimo.html" class="external-link">FIMO</a> tool detects CTCF binding sites using the 1e-4 p-value threshold by default (the more significant p-value corresponds to the more confidently detected CTCF motif). We found that this threshold may be too permissive. Using the <a href="https://screen.encodeproject.org/" class="external-link">ENCODE SCREEN</a> database as ground truth, we found 1e-6 as the optimal threshold providing approximately 80% true positive rate. However, less significant CTCF motifs may be cell type-specific or have weaker CTCF binding and therefore be missed by conventional peak callers. If cell type-specific CTCF binding is of interest, we recommend exploring less significant CTCF sites.</p>
 <p><img src="reference/figures/Figure_human_pvalues_threshold.png" alt="" width="100%"></p>
 <p>To filter the GRanges object and keep high-confidence CTCF sites, use:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Check length before filtering</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Number of CTCF motifs at the default 1e-4 threshold:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">CTCF_hg38</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Number of CTCF motifs at the default 1e-4 threshold: 887980"</span></span>
@@ -293,16 +306,16 @@
 <span><span class="co"># Similarly, filter</span></span>
 <span><span class="va">CTCF_hg38_all_filtered</span> <span class="op">&lt;-</span> <span class="va">CTCF_hg38_all</span><span class="op">[</span><span class="va">CTCF_hg38_all</span><span class="op">$</span><span class="va">pvalue</span> <span class="op">&lt;</span> <span class="fl">1e-6</span><span class="op">]</span></span></code></pre></div>
 <p>Given some databases provide multiple CTCF PWMs, one CTCF site may be detected multiple times resulting in overlapping CTCF sites. For example, about 27% of CTCF sites in the <code>CTCF_hg38_all_filtered</code> object, detected by three matrices, overlap another site:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Proportion of overlapping entries</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/IRanges/man/findOverlaps-methods.html" class="external-link">countOverlaps</a></span><span class="op">(</span><span class="va">CTCF_hg38_all_filtered</span>, <span class="va">CTCF_hg38_all_filtered</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.265171</span></span></code></pre></div>
 <p>The proportion of overlapping CTCF sites in the <code>CTCF_hg38_filtered</code> object containing CTCF sites detected by the <a href="https://jaspar.elixir.no/matrix/MA0139.1/" class="external-link">MA0139.1</a> matrix is less than 0.1%:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/IRanges/man/findOverlaps-methods.html" class="external-link">countOverlaps</a></span><span class="op">(</span><span class="va">CTCF_hg38_filtered</span>, <span class="va">CTCF_hg38_filtered</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.0004614462</span></span></code></pre></div>
 <p>Reducing them (merging overlapping CTCF sites), combined with 1E-6 cutoff filtering, yields the number of CTCF sites comparable to previously reported.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Number of CTCF_hg38 motifs at the 1e-6 threshold AND reduced:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/IRanges/man/inter-range-methods.html" class="external-link">reduce</a></span><span class="op">(</span><span class="va">CTCF_hg38_filtered</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "Number of CTCF_hg38 motifs at the 1e-6 threshold AND reduced: 21652"</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Number of CTCF_hg38_all motifs at the 1e-6 threshold AND reduced:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/IRanges/man/inter-range-methods.html" class="external-link">reduce</a></span><span class="op">(</span><span class="va">CTCF_hg38_all_filtered</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -481,7 +494,7 @@
 <div class="section level2">
 <h2 id="all-granges-objects-included-in-the-package">All GRanges objects included in the package<a class="anchor" aria-label="anchor" href="#all-granges-objects-included-in-the-package"></a>
 </h2>
-<p><strong>Summary of CTCF binding data provided in the package.</strong> CTCF sites for each genome assembly and PWM combination were detected using FIMO. “ID” - object names formatted as <code>&lt;assembly&gt;.&lt;database name&gt;</code>; “AnnotationHub ID” - ID to retrieve the object; “Genome” - genome assembly, T2T - telomere to telomere (GCA_009914755.4) genome assembly; “All (p-value threshold Xe-Y)” - the total number of CTCF binding sites in the corresponding BED file at the Xe-Y threshold; “Non-overlapping (p-value threshold Xe-Y)” - number of non-overlapping CTCF binding sites (overlapping regions are merged) at the Xe-Y threshold.</p>
+<p><strong>Summary of CTCF binding data provided in the package.</strong> CTCF sites for each genome assembly and PWM combination were detected using FIMO. “ID” - object names formatted as <code>&lt;assembly&gt;.&lt;database name&gt;</code>, linked to the original objects on Zenodo; “AnnotationHub ID” - ID to retrieve the object; “Genome” - genome assembly, T2T - telomere to telomere (GCA_009914755.4) genome assembly; “All (p-value threshold Xe-Y)” - the total number of CTCF binding sites in the corresponding BED file at the Xe-Y threshold; “Non-overlapping (p-value threshold Xe-Y)” - number of non-overlapping CTCF binding sites (overlapping regions are merged) at the Xe-Y threshold.</p>
 <table class="table">
 <colgroup>
 <col width="9%">
@@ -512,7 +525,7 @@
 <tbody>
 <tr>
 <td align="left">AH104716</td>
-<td align="left">T2T.CIS_BP_2.00_Homo_sapiens.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/T2T.CIS_BP_2.00_Homo_sapiens.RData" class="external-link">T2T.CIS_BP_2.00_Homo_sapiens.RData</a></td>
 <td align="left">T2T CTCF motifs detected using human PWM matrices from <a href="https://cisbp.ccbr.utoronto.ca/" class="external-link uri">https://cisbp.ccbr.utoronto.ca/</a>, by FIMO</td>
 <td align="left">T2T</td>
 <td align="left">Homo sapiens</td>
@@ -525,7 +538,7 @@
 </tr>
 <tr>
 <td align="left">AH104717</td>
-<td align="left">T2T.CTCFBSDB_PWM.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/T2T.CTCFBSDB_PWM.RData" class="external-link">T2T.CTCFBSDB_PWM.RData</a></td>
 <td align="left">T2T CTCF motifs detected using PWM matrices from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>, by FIMO</td>
 <td align="left">T2T</td>
 <td align="left">Homo sapiens</td>
@@ -538,7 +551,7 @@
 </tr>
 <tr>
 <td align="left">AH104718</td>
-<td align="left">T2T.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/T2T.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData" class="external-link">T2T.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData</a></td>
 <td align="left">T2T CTCF motifs detected using human PWM matrices from <a href="https://hocomoco11.autosome.org/" class="external-link uri">https://hocomoco11.autosome.org/</a>, by FIMO</td>
 <td align="left">T2T</td>
 <td align="left">Homo sapiens</td>
@@ -551,7 +564,7 @@
 </tr>
 <tr>
 <td align="left">AH104719</td>
-<td align="left">T2T.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/T2T.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData" class="external-link">T2T.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</a></td>
 <td align="left">T2T CTCF motifs detected using human PWM matrices from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">T2T</td>
 <td align="left">Homo sapiens</td>
@@ -564,7 +577,7 @@
 </tr>
 <tr>
 <td align="left">AH104720</td>
-<td align="left">T2T.Jolma2013.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/T2T.Jolma2013.RData" class="external-link">T2T.Jolma2013.RData</a></td>
 <td align="left">T2T CTCF motifs detected using PWM matrices from <a href="https://doi.org/10.1016/j.cell.2012.12.009" class="external-link uri">https://doi.org/10.1016/j.cell.2012.12.009</a>, by FIMO</td>
 <td align="left">T2T</td>
 <td align="left">Homo sapiens</td>
@@ -577,7 +590,7 @@
 </tr>
 <tr>
 <td align="left">AH104721</td>
-<td align="left">T2T.MA0139.1.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/T2T.MA0139.1.RData" class="external-link">T2T.MA0139.1.RData</a></td>
 <td align="left">T2T CTCF motifs detected using MA0139.1 PWM matrix from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">T2T</td>
 <td align="left">Homo sapiens</td>
@@ -590,7 +603,7 @@
 </tr>
 <tr>
 <td align="left">AH104722</td>
-<td align="left">T2T.SwissRegulon_human_and_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/T2T.SwissRegulon_human_and_mouse.RData" class="external-link">T2T.SwissRegulon_human_and_mouse.RData</a></td>
 <td align="left">T2T CTCF motifs detected using PWM matrices from <a href="https://swissregulon.unibas.ch/sr/" class="external-link uri">https://swissregulon.unibas.ch/sr/</a>, by FIMO</td>
 <td align="left">T2T</td>
 <td align="left">Homo sapiens</td>
@@ -603,7 +616,7 @@
 </tr>
 <tr>
 <td align="left">AH104723</td>
-<td align="left">hg38.CIS_BP_2.00_Homo_sapiens.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.CIS_BP_2.00_Homo_sapiens.RData" class="external-link">hg38.CIS_BP_2.00_Homo_sapiens.RData</a></td>
 <td align="left">hg38 CTCF motifs detected using human PWM matrices from <a href="https://cisbp.ccbr.utoronto.ca/" class="external-link uri">https://cisbp.ccbr.utoronto.ca/</a>, by FIMO</td>
 <td align="left">hg38</td>
 <td align="left">Homo sapiens</td>
@@ -616,7 +629,7 @@
 </tr>
 <tr>
 <td align="left">AH104724</td>
-<td align="left">hg38.CTCFBSDB.CTCF_predicted_human.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.CTCFBSDB.CTCF_predicted_human.RData" class="external-link">hg38.CTCFBSDB.CTCF_predicted_human.RData</a></td>
 <td align="left">hg38 CTCF predicted motifs from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>
 </td>
 <td align="left">hg38</td>
@@ -630,7 +643,7 @@
 </tr>
 <tr>
 <td align="left">AH104725</td>
-<td align="left">hg38.CTCFBSDB_PWM.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.CTCFBSDB_PWM.RData" class="external-link">hg38.CTCFBSDB_PWM.RData</a></td>
 <td align="left">hg38 CTCF motifs detected using PWM matrices from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>, by FIMO</td>
 <td align="left">hg38</td>
 <td align="left">Homo sapiens</td>
@@ -643,7 +656,7 @@
 </tr>
 <tr>
 <td align="left">AH104726</td>
-<td align="left">hg38.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData" class="external-link">hg38.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData</a></td>
 <td align="left">hg38 CTCF motifs detected using human PWM matrices from <a href="https://hocomoco11.autosome.org/" class="external-link uri">https://hocomoco11.autosome.org/</a>, by FIMO</td>
 <td align="left">hg38</td>
 <td align="left">Homo sapiens</td>
@@ -656,7 +669,7 @@
 </tr>
 <tr>
 <td align="left">AH104727</td>
-<td align="left">hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData" class="external-link">hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</a></td>
 <td align="left">hg38 CTCF motifs detected using human PWM matrices from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">hg38</td>
 <td align="left">Homo sapiens</td>
@@ -669,7 +682,7 @@
 </tr>
 <tr>
 <td align="left">AH104728</td>
-<td align="left">hg38.Jolma2013.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.Jolma2013.RData" class="external-link">hg38.Jolma2013.RData</a></td>
 <td align="left">hg38 CTCF motifs detected using PWM matrices from <a href="https://doi.org/10.1016/j.cell.2012.12.009" class="external-link uri">https://doi.org/10.1016/j.cell.2012.12.009</a>, by FIMO</td>
 <td align="left">hg38</td>
 <td align="left">Homo sapiens</td>
@@ -682,7 +695,7 @@
 </tr>
 <tr>
 <td align="left">AH104729</td>
-<td align="left">hg38.MA0139.1.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.MA0139.1.RData" class="external-link">hg38.MA0139.1.RData</a></td>
 <td align="left">hg38 CTCF motifs detected using MA0139.1 PWM matrix from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">hg38</td>
 <td align="left">Homo sapiens</td>
@@ -695,7 +708,7 @@
 </tr>
 <tr>
 <td align="left">AH104730</td>
-<td align="left">hg38.SCREEN.GRCh38_CTCF.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.SCREEN.GRCh38_CTCF.RData" class="external-link">hg38.SCREEN.GRCh38_CTCF.RData</a></td>
 <td align="left">hg38 CTCF-bound human cis-regulatory elements from <a href="https://screen.encodeproject.org/" class="external-link uri">https://screen.encodeproject.org/</a>
 </td>
 <td align="left">hg38</td>
@@ -709,7 +722,7 @@
 </tr>
 <tr>
 <td align="left">AH104731</td>
-<td align="left">hg38.SwissRegulon_human_and_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg38.SwissRegulon_human_and_mouse.RData" class="external-link">hg38.SwissRegulon_human_and_mouse.RData</a></td>
 <td align="left">hg38 CTCF motifs detected using PWM matrices from <a href="https://swissregulon.unibas.ch/sr/" class="external-link uri">https://swissregulon.unibas.ch/sr/</a>, by FIMO</td>
 <td align="left">hg38</td>
 <td align="left">Homo sapiens</td>
@@ -722,7 +735,7 @@
 </tr>
 <tr>
 <td align="left">AH104732</td>
-<td align="left">hg19.CIS_BP_2.00_Homo_sapiens.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg19.CIS_BP_2.00_Homo_sapiens.RData" class="external-link">hg19.CIS_BP_2.00_Homo_sapiens.RData</a></td>
 <td align="left">hg19 CTCF motifs detected using human PWM matrices from <a href="https://cisbp.ccbr.utoronto.ca/" class="external-link uri">https://cisbp.ccbr.utoronto.ca/</a>, by FIMO</td>
 <td align="left">hg19</td>
 <td align="left">Homo sapiens</td>
@@ -735,7 +748,7 @@
 </tr>
 <tr>
 <td align="left">AH104733</td>
-<td align="left">hg19.CTCFBSDB.CTCF_predicted_human.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg19.CTCFBSDB.CTCF_predicted_human.RData" class="external-link">hg19.CTCFBSDB.CTCF_predicted_human.RData</a></td>
 <td align="left">hg19 CTCF predicted motifs from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>
 </td>
 <td align="left">hg19</td>
@@ -749,7 +762,7 @@
 </tr>
 <tr>
 <td align="left">AH104734</td>
-<td align="left">hg19.CTCFBSDB_PWM.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg19.CTCFBSDB_PWM.RData" class="external-link">hg19.CTCFBSDB_PWM.RData</a></td>
 <td align="left">hg19 CTCF motifs detected using PWM matrices from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>, by FIMO</td>
 <td align="left">hg19</td>
 <td align="left">Homo sapiens</td>
@@ -762,7 +775,7 @@
 </tr>
 <tr>
 <td align="left">AH104735</td>
-<td align="left">hg19.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg19.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData" class="external-link">hg19.HOCOMOCOv11_core_HUMAN_mono_meme_format.RData</a></td>
 <td align="left">hg19 CTCF motifs detected using human PWM matrices from <a href="https://hocomoco11.autosome.org/" class="external-link uri">https://hocomoco11.autosome.org/</a>, by FIMO</td>
 <td align="left">hg19</td>
 <td align="left">Homo sapiens</td>
@@ -775,7 +788,7 @@
 </tr>
 <tr>
 <td align="left">AH104736</td>
-<td align="left">hg19.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg19.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData" class="external-link">hg19.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</a></td>
 <td align="left">hg19 CTCF motifs detected using human PWM matrices from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">hg19</td>
 <td align="left">Homo sapiens</td>
@@ -788,7 +801,7 @@
 </tr>
 <tr>
 <td align="left">AH104737</td>
-<td align="left">hg19.Jolma2013.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg19.Jolma2013.RData" class="external-link">hg19.Jolma2013.RData</a></td>
 <td align="left">hg19 CTCF motifs detected using PWM matrices from <a href="https://doi.org/10.1016/j.cell.2012.12.009" class="external-link uri">https://doi.org/10.1016/j.cell.2012.12.009</a>, by FIMO</td>
 <td align="left">hg19</td>
 <td align="left">Homo sapiens</td>
@@ -801,7 +814,7 @@
 </tr>
 <tr>
 <td align="left">AH104738</td>
-<td align="left">hg19.MA0139.1.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg19.MA0139.1.RData" class="external-link">hg19.MA0139.1.RData</a></td>
 <td align="left">hg19 CTCF motifs detected using MA0139.1 PWM matrix from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">hg19</td>
 <td align="left">Homo sapiens</td>
@@ -814,7 +827,7 @@
 </tr>
 <tr>
 <td align="left">AH104739</td>
-<td align="left">hg19.SwissRegulon_human_and_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg19.SwissRegulon_human_and_mouse.RData" class="external-link">hg19.SwissRegulon_human_and_mouse.RData</a></td>
 <td align="left">hg19 CTCF motifs detected using PWM matrices from <a href="https://swissregulon.unibas.ch/sr/" class="external-link uri">https://swissregulon.unibas.ch/sr/</a>, by FIMO</td>
 <td align="left">hg19</td>
 <td align="left">Homo sapiens</td>
@@ -827,7 +840,7 @@
 </tr>
 <tr>
 <td align="left">AH104740</td>
-<td align="left">hg18.CTCFBSDB.CTCF_predicted_human.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg18.CTCFBSDB.CTCF_predicted_human.RData" class="external-link">hg18.CTCFBSDB.CTCF_predicted_human.RData</a></td>
 <td align="left">hg18 CTCF predicted motifs from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>
 </td>
 <td align="left">hg18</td>
@@ -841,7 +854,7 @@
 </tr>
 <tr>
 <td align="left">AH104741</td>
-<td align="left">hg18.MA0139.1.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/hg18.MA0139.1.RData" class="external-link">hg18.MA0139.1.RData</a></td>
 <td align="left">hg18 CTCF motifs detected using MA0139.1 PWM matrix from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">hg18</td>
 <td align="left">Homo sapiens</td>
@@ -854,7 +867,7 @@
 </tr>
 <tr>
 <td align="left">AH104742</td>
-<td align="left">mm39.CIS_BP_2.00_Mus_musculus.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm39.CIS_BP_2.00_Mus_musculus.RData" class="external-link">mm39.CIS_BP_2.00_Mus_musculus.RData</a></td>
 <td align="left">mm39 CTCF motifs detected using mouse PWM matrices from <a href="https://cisbp.ccbr.utoronto.ca/" class="external-link uri">https://cisbp.ccbr.utoronto.ca/</a>, by FIMO</td>
 <td align="left">mm39</td>
 <td align="left">Mus musculus</td>
@@ -867,7 +880,7 @@
 </tr>
 <tr>
 <td align="left">AH104743</td>
-<td align="left">mm39.CTCFBSDB_PWM.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm39.CTCFBSDB_PWM.RData" class="external-link">mm39.CTCFBSDB_PWM.RData</a></td>
 <td align="left">mm39 CTCF motifs detected using PWM matrices from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>, by FIMO</td>
 <td align="left">mm39</td>
 <td align="left">Mus musculus</td>
@@ -880,7 +893,7 @@
 </tr>
 <tr>
 <td align="left">AH104744</td>
-<td align="left">mm39.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm39.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData" class="external-link">mm39.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData</a></td>
 <td align="left">mm39 CTCF motifs detected using mouse PWM matrices from <a href="https://hocomoco11.autosome.org/" class="external-link uri">https://hocomoco11.autosome.org/</a>, by FIMO</td>
 <td align="left">mm39</td>
 <td align="left">Mus musculus</td>
@@ -893,7 +906,7 @@
 </tr>
 <tr>
 <td align="left">AH104745</td>
-<td align="left">mm39.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm39.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData" class="external-link">mm39.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</a></td>
 <td align="left">mm39 CTCF motifs detected using mouse PWM matrices from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">mm39</td>
 <td align="left">Mus musculus</td>
@@ -906,7 +919,7 @@
 </tr>
 <tr>
 <td align="left">AH104746</td>
-<td align="left">mm39.Jolma2013.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm39.Jolma2013.RData" class="external-link">mm39.Jolma2013.RData</a></td>
 <td align="left">mm39 CTCF motifs detected using PWM matrices from <a href="https://doi.org/10.1016/j.cell.2012.12.009" class="external-link uri">https://doi.org/10.1016/j.cell.2012.12.009</a>, by FIMO</td>
 <td align="left">mm39</td>
 <td align="left">Mus musculus</td>
@@ -919,7 +932,7 @@
 </tr>
 <tr>
 <td align="left">AH104747</td>
-<td align="left">mm39.MA0139.1.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm39.MA0139.1.RData" class="external-link">mm39.MA0139.1.RData</a></td>
 <td align="left">mm39 CTCF motifs detected using MA0139.1 PWM matrix from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">mm39</td>
 <td align="left">Mus musculus</td>
@@ -932,7 +945,7 @@
 </tr>
 <tr>
 <td align="left">AH104748</td>
-<td align="left">mm39.SwissRegulon_human_and_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm39.SwissRegulon_human_and_mouse.RData" class="external-link">mm39.SwissRegulon_human_and_mouse.RData</a></td>
 <td align="left">mm39 CTCF motifs detected using PWM matrices from <a href="https://swissregulon.unibas.ch/sr/" class="external-link uri">https://swissregulon.unibas.ch/sr/</a>, by FIMO</td>
 <td align="left">mm39</td>
 <td align="left">Mus musculus</td>
@@ -945,7 +958,7 @@
 </tr>
 <tr>
 <td align="left">AH104749</td>
-<td align="left">mm10.CIS_BP_2.00_Mus_musculus.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.CIS_BP_2.00_Mus_musculus.RData" class="external-link">mm10.CIS_BP_2.00_Mus_musculus.RData</a></td>
 <td align="left">mm10 CTCF motifs detected using mouse PWM matrices from <a href="https://cisbp.ccbr.utoronto.ca/" class="external-link uri">https://cisbp.ccbr.utoronto.ca/</a>, by FIMO</td>
 <td align="left">mm10</td>
 <td align="left">Mus musculus</td>
@@ -958,7 +971,7 @@
 </tr>
 <tr>
 <td align="left">AH104750</td>
-<td align="left">mm10.CTCFBSDB.CTCF_predicted_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.CTCFBSDB.CTCF_predicted_mouse.RData" class="external-link">mm10.CTCFBSDB.CTCF_predicted_mouse.RData</a></td>
 <td align="left">mm10 CTCF predicted motifs from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>
 </td>
 <td align="left">mm10</td>
@@ -972,7 +985,7 @@
 </tr>
 <tr>
 <td align="left">AH104751</td>
-<td align="left">mm10.CTCFBSDB_PWM.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.CTCFBSDB_PWM.RData" class="external-link">mm10.CTCFBSDB_PWM.RData</a></td>
 <td align="left">mm10 CTCF motifs detected using PWM matrices from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>, by FIMO</td>
 <td align="left">mm10</td>
 <td align="left">Mus musculus</td>
@@ -985,7 +998,7 @@
 </tr>
 <tr>
 <td align="left">AH104752</td>
-<td align="left">mm10.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData" class="external-link">mm10.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData</a></td>
 <td align="left">mm10 CTCF motifs detected using mouse PWM matrices from <a href="https://hocomoco11.autosome.org/" class="external-link uri">https://hocomoco11.autosome.org/</a>, by FIMO</td>
 <td align="left">mm10</td>
 <td align="left">Mus musculus</td>
@@ -998,7 +1011,7 @@
 </tr>
 <tr>
 <td align="left">AH104753</td>
-<td align="left">mm10.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData" class="external-link">mm10.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</a></td>
 <td align="left">mm10 CTCF motifs detected using mouse PWM matrices from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">mm10</td>
 <td align="left">Mus musculus</td>
@@ -1011,7 +1024,7 @@
 </tr>
 <tr>
 <td align="left">AH104754</td>
-<td align="left">mm10.Jolma2013.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.Jolma2013.RData" class="external-link">mm10.Jolma2013.RData</a></td>
 <td align="left">mm10 CTCF motifs detected using PWM matrices from <a href="https://doi.org/10.1016/j.cell.2012.12.009" class="external-link uri">https://doi.org/10.1016/j.cell.2012.12.009</a>, by FIMO</td>
 <td align="left">mm10</td>
 <td align="left">Mus musculus</td>
@@ -1024,7 +1037,7 @@
 </tr>
 <tr>
 <td align="left">AH104755</td>
-<td align="left">mm10.MA0139.1.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.MA0139.1.RData" class="external-link">mm10.MA0139.1.RData</a></td>
 <td align="left">mm10 CTCF motifs detected using MA0139.1 PWM matrix from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">mm10</td>
 <td align="left">Mus musculus</td>
@@ -1037,7 +1050,7 @@
 </tr>
 <tr>
 <td align="left">AH104756</td>
-<td align="left">mm10.SCREEN.mm10_CTCF.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.SCREEN.mm10_CTCF.RData" class="external-link">mm10.SCREEN.mm10_CTCF.RData</a></td>
 <td align="left">mm10 CTCF-bound mouse cis-regulatory elements from <a href="https://screen.encodeproject.org/" class="external-link uri">https://screen.encodeproject.org/</a>
 </td>
 <td align="left">mm10</td>
@@ -1051,7 +1064,7 @@
 </tr>
 <tr>
 <td align="left">AH104757</td>
-<td align="left">mm10.SwissRegulon_human_and_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm10.SwissRegulon_human_and_mouse.RData" class="external-link">mm10.SwissRegulon_human_and_mouse.RData</a></td>
 <td align="left">mm10 CTCF motifs detected using PWM matrices from <a href="https://swissregulon.unibas.ch/sr/" class="external-link uri">https://swissregulon.unibas.ch/sr/</a>, by FIMO</td>
 <td align="left">mm10</td>
 <td align="left">Mus musculus</td>
@@ -1064,7 +1077,7 @@
 </tr>
 <tr>
 <td align="left">AH104758</td>
-<td align="left">mm9.CIS_BP_2.00_Mus_musculus.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm9.CIS_BP_2.00_Mus_musculus.RData" class="external-link">mm9.CIS_BP_2.00_Mus_musculus.RData</a></td>
 <td align="left">mm9 CTCF motifs detected using mouse PWM matrices from <a href="https://cisbp.ccbr.utoronto.ca/" class="external-link uri">https://cisbp.ccbr.utoronto.ca/</a>, by FIMO</td>
 <td align="left">mm9</td>
 <td align="left">Mus musculus</td>
@@ -1077,7 +1090,7 @@
 </tr>
 <tr>
 <td align="left">AH104759</td>
-<td align="left">mm9.CTCFBSDB.CTCF_predicted_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm9.CTCFBSDB.CTCF_predicted_mouse.RData" class="external-link">mm9.CTCFBSDB.CTCF_predicted_mouse.RData</a></td>
 <td align="left">mm9 CTCF predicted motifs from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>
 </td>
 <td align="left">mm9</td>
@@ -1091,7 +1104,7 @@
 </tr>
 <tr>
 <td align="left">AH104760</td>
-<td align="left">mm9.CTCFBSDB_PWM.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm9.CTCFBSDB_PWM.RData" class="external-link">mm9.CTCFBSDB_PWM.RData</a></td>
 <td align="left">mm9 CTCF motifs detected using PWM matrices from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>, by FIMO</td>
 <td align="left">mm9</td>
 <td align="left">Mus musculus</td>
@@ -1104,7 +1117,7 @@
 </tr>
 <tr>
 <td align="left">AH104761</td>
-<td align="left">mm9.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm9.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData" class="external-link">mm9.HOCOMOCOv11_core_MOUSE_mono_meme_format.RData</a></td>
 <td align="left">mm9 CTCF motifs detected using mouse PWM matrices from <a href="https://hocomoco11.autosome.org/" class="external-link uri">https://hocomoco11.autosome.org/</a>, by FIMO</td>
 <td align="left">mm9</td>
 <td align="left">Mus musculus</td>
@@ -1117,7 +1130,7 @@
 </tr>
 <tr>
 <td align="left">AH104762</td>
-<td align="left">mm9.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm9.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData" class="external-link">mm9.JASPAR2022_CORE_vertebrates_non_redundant_v2.RData</a></td>
 <td align="left">mm9 CTCF motifs detected using mouse PWM matrices from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">mm9</td>
 <td align="left">Mus musculus</td>
@@ -1130,7 +1143,7 @@
 </tr>
 <tr>
 <td align="left">AH104763</td>
-<td align="left">mm9.Jolma2013.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm9.Jolma2013.RData" class="external-link">mm9.Jolma2013.RData</a></td>
 <td align="left">mm9 CTCF motifs detected using PWM matrices from <a href="https://doi.org/10.1016/j.cell.2012.12.009" class="external-link uri">https://doi.org/10.1016/j.cell.2012.12.009</a>, by FIMO</td>
 <td align="left">mm9</td>
 <td align="left">Mus musculus</td>
@@ -1143,7 +1156,7 @@
 </tr>
 <tr>
 <td align="left">AH104764</td>
-<td align="left">mm9.MA0139.1.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm9.MA0139.1.RData" class="external-link">mm9.MA0139.1.RData</a></td>
 <td align="left">mm9 CTCF motifs detected using MA0139.1 PWM matrix from <a href="https://jaspar.elixir.no/" class="external-link uri">https://jaspar.elixir.no/</a>, by FIMO</td>
 <td align="left">mm9</td>
 <td align="left">Mus musculus</td>
@@ -1156,7 +1169,7 @@
 </tr>
 <tr>
 <td align="left">AH104765</td>
-<td align="left">mm9.SwissRegulon_human_and_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm9.SwissRegulon_human_and_mouse.RData" class="external-link">mm9.SwissRegulon_human_and_mouse.RData</a></td>
 <td align="left">mm9 CTCF motifs detected using PWM matrices from <a href="https://swissregulon.unibas.ch/sr/" class="external-link uri">https://swissregulon.unibas.ch/sr/</a>, by FIMO</td>
 <td align="left">mm9</td>
 <td align="left">Mus musculus</td>
@@ -1169,7 +1182,7 @@
 </tr>
 <tr>
 <td align="left">AH104766</td>
-<td align="left">mm8.CTCFBSDB.CTCF_predicted_mouse.RData</td>
+<td align="left"><a href="https://zenodo.org/records/25668647/files/mm8.CTCFBSDB.CTCF_predicted_mouse.RData" class="external-link">mm8.CTCFBSDB.CTCF_predicted_mouse.RData</a></td>
 <td align="left">mm8 CTCF predicted motifs from <a href="https://insulatordb.uthsc.edu/" class="external-link uri">https://insulatordb.uthsc.edu/</a>
 </td>
 <td align="left">mm8</td>
@@ -1188,7 +1201,7 @@
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
 <p>Below is the citation output from using <code>citation('CTCF')</code> in R. Please run this yourself to check for any updates on how to cite <strong>CTCF</strong>.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"CTCF"</span><span class="op">)</span>, bibtex <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; To cite package 'CTCF' in publications use:</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -1219,17 +1232,78 @@
 <div class="section level2">
 <h2 id="caveats">Caveats<a class="anchor" aria-label="anchor" href="#caveats"></a>
 </h2>
-<p>The following issues affect the objects currently available via AnnotationHub. Genomic coordinates, strands, and scores of FIMO-predicted CTCF sites, including the recommended <code>hg38.MA0139.1</code> and <code>mm10.MA0139.1</code> objects, are not affected. The <a href="https://github.com/mdozmorov/CTCF/blob/master/inst/scripts/make-data.R" class="external-link">make-data.R</a> script has been corrected, the AnnotationHub objects have not been updated yet. Until then, use the solutions below.</p>
+<p>The following issues affect the original objects, “AH104716” to “AH104766”. Genomic coordinates, strands, and scores of FIMO-predicted CTCF sites, including the recommended <code>hg38.MA0139.1</code> and <code>mm10.MA0139.1</code> objects, are not affected.</p>
+<p>Corrected versions of the seven T2T and two SCREEN objects are available on Zenodo, <a href="https://doi.org/10.5281/zenodo.25668647" class="external-link">doi:10.5281/zenodo.25668647</a>. They are not in AnnotationHub yet, see <a href="#download-from-zenodo">Download from Zenodo</a> how to use them.</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Corrected object</th>
+<th>Replaces</th>
+<th align="right">Size</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/T2T.CIS_BP_2.00_Homo_sapiens.corrected.RData" class="external-link">T2T.CIS_BP_2.00_Homo_sapiens</a></td>
+<td>AH104716</td>
+<td align="right">835 MB</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/T2T.CTCFBSDB_PWM.corrected.RData" class="external-link">T2T.CTCFBSDB_PWM</a></td>
+<td>AH104717</td>
+<td align="right">79 MB</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/T2T.HOCOMOCOv11_core_HUMAN_mono_meme_format.corrected.RData" class="external-link">T2T.HOCOMOCOv11_core_HUMAN_mono_meme_format</a></td>
+<td>AH104718</td>
+<td align="right">13 MB</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/T2T.JASPAR2022_CORE_vertebrates_non_redundant_v2.corrected.RData" class="external-link">T2T.JASPAR2022_CORE_vertebrates_non_redundant_v2</a></td>
+<td>AH104719</td>
+<td align="right">61 MB</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/T2T.Jolma2013.corrected.RData" class="external-link">T2T.Jolma2013</a></td>
+<td>AH104720</td>
+<td align="right">4 MB</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/T2T.MA0139.1.corrected.RData" class="external-link">T2T.MA0139.1</a></td>
+<td>AH104721</td>
+<td align="right">13 MB</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/T2T.SwissRegulon_human_and_mouse.corrected.RData" class="external-link">T2T.SwissRegulon_human_and_mouse</a></td>
+<td>AH104722</td>
+<td align="right">16 MB</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/hg38.SCREEN.GRCh38_CTCF.corrected.RData" class="external-link">hg38.SCREEN.GRCh38_CTCF</a></td>
+<td>AH104730</td>
+<td align="right">5 MB</td>
+</tr>
+<tr>
+<td><a href="https://zenodo.org/records/25668647/files/mm10.SCREEN.mm10_CTCF.corrected.RData" class="external-link">mm10.SCREEN.mm10_CTCF</a></td>
+<td>AH104756</td>
+<td align="right">1 MB</td>
+</tr>
+</tbody>
+</table>
+<p>Alternatively, fix the AnnotationHub objects as shown below.</p>
 <ul>
 <li>
-<p><strong>T2T: all chromosomes are flagged as circular.</strong> Affects all seven T2T objects (“AH104716” to “AH104722”). Overlapping or combining them with other T2T GRanges fails with the “incompatible circularity flags” error. Coordinates are correct. <em>Solution:</em> reset the flags.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<p><strong>T2T: all chromosomes are flagged as circular.</strong> Affects all seven T2T objects (“AH104716” to “AH104722”). Overlapping or combining them with other T2T GRanges fails with the “incompatible circularity flags” error. Coordinates are correct. <em>Solution:</em> use the corrected objects from Zenodo, or reset the flags.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">CTCF_T2T</span> <span class="op">&lt;-</span> <span class="va">ah</span><span class="op">[[</span><span class="st">"AH104721"</span><span class="op">]</span><span class="op">]</span> <span class="co"># T2T.MA0139.1</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/Seqinfo/man/seqinfo.html" class="external-link">isCircular</a></span><span class="op">(</span><span class="va">CTCF_T2T</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="cn">FALSE</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/Seqinfo/man/seqinfo.html" class="external-link">seqlevels</a></span><span class="op">(</span><span class="va">CTCF_T2T</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </li>
 <li>
-<p><strong>SCREEN: start coordinates are 1 bp too low.</strong> Affects <code>hg38.SCREEN.GRCh38_CTCF</code> (“AH104730”) and <code>mm10.SCREEN.mm10_CTCF</code> (“AH104756”). The 0-based starts of the original BED files were not converted to 1-based GRanges starts. End coordinates are correct. <em>Solution:</em> shift the starts. Corrected widths range from 150 to 350 bp.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<p><strong>SCREEN: start coordinates are 1 bp too low.</strong> Affects <code>hg38.SCREEN.GRCh38_CTCF</code> (“AH104730”) and <code>mm10.SCREEN.mm10_CTCF</code> (“AH104756”). The 0-based starts of the original BED files were not converted to 1-based GRanges starts. End coordinates are correct. <em>Solution:</em> use the corrected objects from Zenodo, or shift the starts. Corrected widths range from 150 to 350 bp.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">SCREEN_hg38</span> <span class="op">&lt;-</span> <span class="va">ah</span><span class="op">[[</span><span class="st">"AH104730"</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="co"># Shift only if not corrected yet</span></span>
 <span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/start.html" class="external-link">width</a></span><span class="op">(</span><span class="va">SCREEN_hg38</span><span class="op">)</span><span class="op">)</span> <span class="op">==</span> <span class="fl">151</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/start.html" class="external-link">start</a></span><span class="op">(</span><span class="va">SCREEN_hg38</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/start.html" class="external-link">start</a></span><span class="op">(</span><span class="va">SCREEN_hg38</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span></span></code></pre></div>
@@ -1238,7 +1312,7 @@
 <li><p><strong>CTCFBSDB: swapped descriptions.</strong> AnnotationHub descriptions of the <code>CTCFBSDB_PWM</code> (sites detected by FIMO) and <code>CTCFBSDB.CTCF_predicted</code> (sites predicted by the database) objects are swapped for hg19 (“AH104733”, “AH104734”), mm10 (“AH104750”, “AH104751”), and mm9 (“AH104759”, “AH104760”). The mm39 <code>CTCFBSDB_PWM</code> object (“AH104743”) is described as predicted but was detected by FIMO. The data are correct. <em>Solution:</em> select objects by title, not by description.</p></li>
 <li>
 <p><strong>CTCFBSDB: predicted sites have no strand, score, or p-value.</strong> Affects all <code>CTCFBSDB.CTCF_predicted</code> objects. <em>Solution:</em> use FIMO-predicted sites, or assign strand from the most significant overlapping motif. In hg38, this orients 13,187 out of 13,349 sites.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">CTCF_hg38</span> <span class="op">&lt;-</span> <span class="va">ah</span><span class="op">[[</span><span class="st">"AH104729"</span><span class="op">]</span><span class="op">]</span> <span class="co"># hg38.MA0139.1, oriented</span></span>
 <span><span class="va">CTCFBSDB_hg38</span> <span class="op">&lt;-</span> <span class="va">ah</span><span class="op">[[</span><span class="st">"AH104724"</span><span class="op">]</span><span class="op">]</span> <span class="co"># hg38.CTCFBSDB.CTCF_predicted_human</span></span>
 <span><span class="co"># Remove sites fragmented by liftOver, see below</span></span>

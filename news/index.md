@@ -1,5 +1,13 @@
 # Changelog
 
+## CTCF 0.99.17 (2026-12-26)
+
+- All 51 objects, and corrected versions of the T2T and SCREEN objects
+  (9 files), are available on Zenodo, <doi:10.5281/zenodo.25668647>, and
+  linked in the README
+- Add the corrected objects, `Location_Prefix` and `Zenodo_URL` columns
+  to `metadata.csv`, replace the Google Drive link with Zenodo
+
 ## CTCF 0.99.16 (2026-12-25)
 
 - Fix vignette build in Bioconductor 3.24 and later, remove the `%>%`

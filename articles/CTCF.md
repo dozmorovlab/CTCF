@@ -28,7 +28,9 @@ p-value, q-value, and the motif sequence.
 Known issues with the T2T, SCREEN, and CTCFBSDB objects, and their
 solutions, are described in the
 [Caveats](https://github.com/mdozmorov/CTCF#caveats) section of the
-GitHub README.
+GitHub README. All objects, including corrected T2T and SCREEN objects,
+can also be downloaded from Zenodo,
+[doi:10.5281/zenodo.25668647](https://doi.org/10.5281/zenodo.25668647).
 
 ### Installation instructions
 
@@ -519,7 +521,7 @@ contributing to this project, you agree to abide by its terms.
 `#> [22] cli_3.6.6            crayon_1.5.3         rlang_1.3.0         `\
 `#> [25] XVector_0.52.0       Biobase_2.72.0       bit64_4.8.6         `\
 `#> [28] withr_3.0.3          cachem_1.1.0         yaml_2.3.12         `\
-`#> [31] otel_0.3.0           tools_4.6.0          CTCF_0.99.16        `\
+`#> [31] otel_0.3.0           tools_4.6.0          CTCF_0.99.17        `\
 `#> [34] memoise_2.0.1        dplyr_1.2.1          filelock_1.0.3      `\
 `#> [37] curl_8.2.0           png_0.1-9            vctrs_0.7.3         `\
 `#> [40] R6_2.6.1             lifecycle_1.0.5      KEGGREST_1.52.0     `\
