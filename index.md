@@ -240,9 +240,8 @@ format.
 Create an [IGV](https://igv.org/doc/desktop/) XML session file out of
 the saved BED files using the
 *[tracktables](https://bioconductor.org/packages/3.23/tracktables)*
-package. See
-[`vignette("tracktables", package = "tracktables")`](https://bioconductor.org/packages/release/bioc/vignettes/tracktables/inst/doc/tracktables.pdf)
-for more details.
+package. See `vignette("tracktables", package = "tracktables")` for more
+details.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(``tracktables``)`` ``# BiocManager::install("tracktables")`\
@@ -256,7 +255,7 @@ for more details.
 `                        interval ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"CTCF_hg38_all.bed"``, ``"CTCF_hg38.bed"``)``,`\
 `                        bam ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``NA``, ``NA``)``)`\
 `# Creating an IGV session XML file`\
-[`MakeIGVSession`](https://rdrr.io/pkg/tracktables/man/MakeIGVSession.html)`(``SampleSheet``, ``FileSheet``, `\
+`MakeIGVSession``(``SampleSheet``, ``FileSheet``, `\
 `               igvdirectory ``=`` `[`getwd`](https://rdrr.io/r/base/getwd.html)`(``)``, ``"CTCF_from_JASPAR2022"``, ``"hg38"``)`
 
 Note that the [FIMO](https://meme-suite.org/meme/doc/fimo.html) tool
@@ -483,32 +482,37 @@ the Xe-Y threshold.
 | AH104765 | [mm9.SwissRegulon_human_and_mouse.RData](https://zenodo.org/records/25668647/files/mm9.SwissRegulon_human_and_mouse.RData) | mm9 CTCF motifs detected using PWM matrices from <https://swissregulon.unibas.ch/sr/>, by FIMO | mm9 | Mus musculus | 10090 | SwissRegulon | 1,066,676 | 1,052,374 | 39,510 | 39,484 |
 | AH104766 | [mm8.CTCFBSDB.CTCF_predicted_mouse.RData](https://zenodo.org/records/25668647/files/mm8.CTCFBSDB.CTCF_predicted_mouse.RData) | mm8 CTCF predicted motifs from <https://insulatordb.uthsc.edu/> | mm8 | Mus musculus | 10090 | CTCFBSDB 2.0 | 5,504 | 5,493 | \- | \- |
 
+## CTCF resources
+
+See [CTCF
+notes](https://github.com/mdozmorov/HiC_data/blob/master/CTCF/README.md)
+for a collection of resources on finding genomic coordinates and
+orientation of CTCF binding, including motif scanning and prediction
+tools, ChIP-seq data, and references.
+
 ## Citation
 
-Below is the citation output from using `citation('CTCF')` in R. Please
-run this yourself to check for any updates on how to cite **CTCF**.
+If you use CTCF, please cite:
 
-\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`citation`](https://rdrr.io/r/utils/citation.html)`(``"CTCF"``)``, bibtex ``=`` ``TRUE``)`\
-`#> To cite package 'CTCF' in publications use:`\
-`#> `\
-`#>   Dozmorov M, Mu W, Davis E, Lee S, Triche T, Phanstiel D, Love M`\
-`#>   (2022). "CTCF: an R/Bioconductor data package of human and mouse CTCF`\
-`#>   binding sites." _Bioinformatics Advances_, *2*(1), vbac097.`\
-`#>   doi:10.1093/bioadv/vbac097 <https://doi.org/10.1093/bioadv/vbac097>.`\
-`#> `\
-`#> A BibTeX entry for LaTeX users is`\
-`#> `\
-`#>   @Article{,`\
-`#>     title = {CTCF: an R/Bioconductor data package of human and mouse CTCF binding sites},`\
-`#>     author = {Mikhail G. Dozmorov and Wancen Mu and Eric S. Davis and Stuart Lee and Timothy J. Triche and Douglas H. Phanstiel and Michael I. Love},`\
-`#>     journal = {Bioinformatics Advances},`\
-`#>     year = {2022},`\
-`#>     volume = {2},`\
-`#>     number = {1},`\
-`#>     pages = {vbac097},`\
-`#>     doi = {10.1093/bioadv/vbac097},`\
-`#>   }`
+> Dozmorov MG, Mu W, Davis ES, Lee S, Triche TJ, Phanstiel DH, Love MI.
+> “CTCF: an R/Bioconductor data package of human and mouse CTCF binding
+> sites.” *Bioinformatics Advances* 2, no. 1 (2022): vbac097.
+> <https://doi.org/10.1093/bioadv/vbac097>
+
+BibTeX entry:
+
+``` bibtex
+@article{dozmorov2022ctcf,
+  title   = {{CTCF}: an {R/Bioconductor} data package of human and mouse {CTCF} binding sites},
+  author  = {Dozmorov, Mikhail G. and Mu, Wancen and Davis, Eric S. and Lee, Stuart and Triche, Timothy J. and Phanstiel, Douglas H. and Love, Michael I.},
+  journal = {Bioinformatics Advances},
+  year    = {2022},
+  volume  = {2},
+  number  = {1},
+  pages   = {vbac097},
+  doi     = {10.1093/bioadv/vbac097}
+}
+```
 
 This package was developed using
 *[biocthis](https://bioconductor.org/packages/3.23/biocthis)*.

@@ -20,7 +20,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mdozmorov/CTCF/blob/HEAD/inst/CITATION)
+[`inst/CITATION`](https://github.com/mdozmorov/CTCF/blob/master/inst/CITATION)
 
 Dozmorov M, Mu W, Davis E, Lee S, Triche T, Phanstiel D, Love M (2022).
 “CTCF: an R/Bioconductor data package of human and mouse CTCF binding

@@ -5,7 +5,7 @@
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 
-*[CTCF](https://bioconductor.org/packages/3.23/CTCF)* defines an
+*[CTCF](https://bioconductor.org/packages/3.24/CTCF)* defines an
 AnnotationHub resource representing genomic coordinates of
 [FIMO](https://meme-suite.org/meme/doc/fimo.html)-predicted CTCF binding
 sites for human and mouse genomes, including the
@@ -53,7 +53,7 @@ Bioconductor, then install the required packages:
 `# Explore the AnnotationHub object`\
 `query_data`\
 `#> AnnotationHub with 51 records`\
-`#> # snapshotDate(): 2026-04-23`\
+`#> # snapshotDate(): 2026-11-26`\
 `#> # $dataprovider: JASPAR 2022, CTCFBSDB 2.0, SwissRegulon, Jolma 2013, HOCOMO...`\
 `#> # $species: Homo sapiens, Mus musculus`\
 `#> # $rdataclass: GRanges`\
@@ -90,7 +90,7 @@ human genome
 `                   ``genome`` ``==`` ``"hg38"`` ``&`` `\
 `                   ``dataprovider`` ``==`` ``"JASPAR 2022"``)`\
 `#> AnnotationHub with 2 records`\
-`#> # snapshotDate(): 2026-04-23`\
+`#> # snapshotDate(): 2026-11-26`\
 `#> # $dataprovider: JASPAR 2022`\
 `#> # $species: Homo sapiens`\
 `#> # $rdataclass: GRanges`\
@@ -113,6 +113,8 @@ To retrieve, we’ll use:
 \
 `# hg38.JASPAR2022_CORE_vertebrates_non_redundant_v2`\
 `CTCF_hg38_all`` ``<-`` ``query_data``[[``"AH104727"``]``]`\
+`#> downloading 1 resources`\
+`#> retrieving 1 resource`\
 `#> loading from cache`\
 `#> require("GenomicRanges")`\
 `CTCF_hg38_all`\
@@ -153,6 +155,8 @@ To retrieve:
 \
 `# hg38.MA0139.1`\
 `CTCF_hg38`` ``<-`` ``query_data``[[``"AH104729"``]``]`\
+`#> downloading 1 resources`\
+`#> retrieving 1 resource`\
 `#> loading from cache`\
 `CTCF_hg38`\
 `#> GRanges object with 887980 ranges and 5 metadata columns:`\
@@ -203,10 +207,9 @@ format.
 
 Create an [IGV](https://igv.org/doc/desktop/) XML session file out of
 the saved BED files using the
-*[tracktables](https://bioconductor.org/packages/3.23/tracktables)*
-package. See
-[`vignette("tracktables", package = "tracktables")`](https://bioconductor.org/packages/release/bioc/vignettes/tracktables/inst/doc/tracktables.pdf)
-for more details.
+*[tracktables](https://bioconductor.org/packages/3.24/tracktables)*
+package. See `vignette("tracktables", package = "tracktables")` for more
+details.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(``tracktables``)`` ``# BiocManager::install("tracktables")`\
@@ -220,7 +223,7 @@ for more details.
 `                        interval ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"CTCF_hg38_all.bed"``, ``"CTCF_hg38.bed"``)``,`\
 `                        bam ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``NA``, ``NA``)``)`\
 `# Creating an IGV session XML file`\
-[`MakeIGVSession`](https://rdrr.io/pkg/tracktables/man/MakeIGVSession.html)`(``SampleSheet``, ``FileSheet``, `\
+`MakeIGVSession``(``SampleSheet``, ``FileSheet``, `\
 `               igvdirectory ``=`` `[`getwd`](https://rdrr.io/r/base/getwd.html)`(``)``, ``"CTCF_from_JASPAR2022"``, ``"hg38"``)`
 
 Note that the [FIMO](https://meme-suite.org/meme/doc/fimo.html) tool
@@ -356,7 +359,7 @@ database](https://meme-suite.org/meme/doc/download.html).
 **CTCF motif logos.** PWMs from (A) MEME, (B) CTCFBSDB, (C) CIS-BP
 human, and (D) CIS-BP mouse databases. Clustering and alignment of
 motifs was performed using the
-*[motifStack](https://bioconductor.org/packages/3.23/motifStack)* R
+*[motifStack](https://bioconductor.org/packages/3.24/motifStack)* R
 package.
 
 ![](../reference/figures/Supplementary_Figure_1.png)
@@ -474,7 +477,7 @@ run this yourself to check for any updates on how to cite **CTCF**.
 `#>   }`
 
 This package was developed using
-*[biocthis](https://bioconductor.org/packages/3.23/biocthis)*.
+*[biocthis](https://bioconductor.org/packages/3.24/biocthis)*.
 
 ### Code of Conduct
 
@@ -486,48 +489,54 @@ contributing to this project, you agree to abide by its terms.
 
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`\
-`#> R version 4.6.0 (2026-04-24)`\
-`#> Platform: aarch64-apple-darwin23`\
-`#> Running under: macOS 27.3.1`\
+`#> R version 4.6.2 (2026-10-29)`\
+`#> Platform: x86_64-pc-linux-gnu`\
+`#> Running under: Ubuntu 26.04.1 LTS`\
 `#> `\
 `#> Matrix products: default`\
-`#> BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib `\
-`#> LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1`\
+`#> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 `\
+`#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0`\
 `#> `\
 `#> locale:`\
-`#> [1] C`\
+`#>  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              `\
+`#>  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    `\
+`#>  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   `\
+`#>  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 `\
+`#>  [9] LC_ADDRESS=C               LC_TELEPHONE=C            `\
+`#> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       `\
 `#> `\
-`#> time zone: America/New_York`\
-`#> tzcode source: internal`\
+`#> time zone: Etc/UTC`\
+`#> tzcode source: system (glibc)`\
 `#> `\
 `#> attached base packages:`\
 `#> [1] stats4    stats     graphics  grDevices utils     datasets  methods  `\
 `#> [8] base     `\
 `#> `\
 `#> other attached packages:`\
-`#>  [1] GenomeInfoDb_1.48.0  GenomicRanges_1.64.0 Seqinfo_1.2.0       `\
-`#>  [4] IRanges_2.46.0       S4Vectors_0.50.3     AnnotationHub_4.2.0 `\
-`#>  [7] BiocFileCache_3.2.0  dbplyr_2.5.2         BiocGenerics_0.58.1 `\
-`#> [10] generics_0.1.4       BiocStyle_2.40.0    `\
+`#>  [1] GenomeInfoDb_1.50.0  GenomicRanges_1.66.0 Seqinfo_1.4.0       `\
+`#>  [4] IRanges_2.48.0       S4Vectors_0.52.2     AnnotationHub_4.4.1 `\
+`#>  [7] BiocFileCache_3.4.0  dbplyr_2.6.1         BiocGenerics_0.60.1 `\
+`#> [10] generics_0.1.4       BiocStyle_2.42.1    `\
 `#> `\
 `#> loaded via a namespace (and not attached):`\
-`#>  [1] rappdirs_0.3.4       sass_0.5.0           BiocVersion_3.23.1  `\
-`#>  [4] RSQLite_3.53.1       digest_0.6.39        magrittr_2.0.5      `\
-`#>  [7] evaluate_1.0.5       bookdown_0.47        fastmap_1.2.0       `\
-`#> [10] blob_1.3.0           jsonlite_2.0.0       AnnotationDbi_1.74.0`\
-`#> [13] DBI_1.3.0            BiocManager_1.30.27  httr_1.4.9          `\
-`#> [16] purrr_1.2.2          UCSC.utils_1.8.0     Biostrings_2.80.1   `\
-`#> [19] httr2_1.2.2          textshaping_1.1.0    jquerylib_0.1.4     `\
-`#> [22] cli_3.6.6            crayon_1.5.3         rlang_1.3.0         `\
-`#> [25] XVector_0.52.0       Biobase_2.72.0       bit64_4.8.6         `\
-`#> [28] withr_3.0.3          cachem_1.1.0         yaml_2.3.12         `\
-`#> [31] otel_0.3.0           tools_4.6.0          CTCF_0.99.17        `\
-`#> [34] memoise_2.0.1        dplyr_1.2.1          filelock_1.0.3      `\
-`#> [37] curl_8.2.0           png_0.1-9            vctrs_0.7.3         `\
-`#> [40] R6_2.6.1             lifecycle_1.0.5      KEGGREST_1.52.0     `\
-`#> [43] fs_2.1.0             htmlwidgets_1.6.4    bit_4.6.0           `\
-`#> [46] ragg_1.5.2           pkgconfig_2.0.3      desc_1.4.3          `\
-`#> [49] pkgdown_2.2.0        pillar_1.11.1        bslib_0.12.0        `\
-`#> [52] glue_1.8.1           systemfonts_1.3.4    xfun_0.62           `\
-`#> [55] tibble_3.3.1         tidyselect_1.2.1     knitr_1.52          `\
-`#> [58] htmltools_0.5.9      rmarkdown_2.32       compiler_4.6.0`
+`#>  [1] KEGGREST_1.54.0      xfun_0.63            bslib_0.12.0        `\
+`#>  [4] httr2_1.3.0          htmlwidgets_1.6.4    Biobase_2.74.1      `\
+`#>  [7] vctrs_0.7.4          tools_4.6.2          curl_8.3.0          `\
+`#> [10] tibble_3.3.1         AnnotationDbi_1.76.1 RSQLite_3.54.1      `\
+`#> [13] blob_1.3.0           pkgconfig_2.0.3      BiocBaseUtils_1.16.0`\
+`#> [16] desc_1.4.3           lifecycle_1.0.5      compiler_4.6.2      `\
+`#> [19] textshaping_1.1.0    Biostrings_2.82.0    htmltools_0.5.9     `\
+`#> [22] sass_0.5.0           yaml_2.3.12          pillar_1.11.1       `\
+`#> [25] pkgdown_2.2.1        crayon_1.5.3         jquerylib_0.1.4     `\
+`#> [28] cachem_1.1.0         tidyselect_1.2.1     digest_0.6.39       `\
+`#> [31] dplyr_1.2.1          purrr_1.3.0          bookdown_0.48       `\
+`#> [34] BiocVersion_3.24.0   fastmap_1.2.0        cli_3.6.6           `\
+`#> [37] magrittr_2.0.5       withr_3.0.3          filelock_1.0.3      `\
+`#> [40] UCSC.utils_1.10.1    rappdirs_0.3.4       bit64_4.8.6         `\
+`#> [43] rmarkdown_2.33       XVector_0.54.0       httr_1.4.9          `\
+`#> [46] bit_4.6.0            otel_0.3.0           ragg_1.6.0          `\
+`#> [49] png_0.1-9            memoise_2.0.1        evaluate_1.0.5      `\
+`#> [52] knitr_1.53           rlang_1.3.0          glue_1.8.1          `\
+`#> [55] DBI_1.4.0            CTCF_0.99.17         BiocManager_1.30.27 `\
+`#> [58] jsonlite_2.0.0       R6_2.6.1             systemfonts_1.3.6   `\
+`#> [61] fs_2.1.0`
